@@ -72,4 +72,4 @@ python3 -m http.server 8787 --directory public
 
 - 저장소 Settings → Pages → Source: **GitHub Actions**, Custom domain: `bubblebrain.dev`, Enforce HTTPS.
 - DNS: `bubblebrain.dev`의 A 레코드 4개는 GitHub Pages 주소(185.199.108~111.153).
-  `www`는 CNAME으로 `pikopikapike.github.io`를 가리키고 있다 (둘 다 같은 GitHub Pages 서버라 그대로 동작한다. 바꾼다면 `bubblebrain-dev.github.io`).
+  `www`는 CNAME으로 `bubblebrain-dev.github.io` (도메인 업체: Porkbun). 메일 전달용 MX·SPF 레코드는 건드리지 않는다.
