@@ -1,0 +1,25 @@
+{
+  "site": {
+    "domain": "https://bubblebrain.dev",
+    "name": "bubblebrain",
+    "email": "support@bubblebrain.dev",
+    "since": "2026",
+    "tagline": { "ko": "작은 앱을 만듭니다.", "en": "We make small apps." },
+    "verify": {
+      "naver-site-verification": "2d750d4b82bd4628ace15cd32573a0759d457d9b",
+      "google-site-verification": "GkrPbEom878BNXyY_ZMZGG_TuA98XfkdoeaY91rvsZk"
+    }
+  },
+  "projects": [
+    {
+      "slug": "offday",
+      "name": "OffDay",
+      "kind": "ios-app",
+      "listed": true,
+      "icon": "/offday/assets/app-icon.png",
+      "tagline": { "ko": "공휴일과 연차엔 알람이 알아서 쉬어요", "en": "The alarm that skips days off" },
+      "source": "offday_app (scripts/build-site.mjs → site/offday)",
+      "required": ["index.html", "config.json", "privacy/index.html", "terms/index.html", "support/index.html"]
+    }
+  ]
+}
