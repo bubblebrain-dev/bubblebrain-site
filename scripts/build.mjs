@@ -4,6 +4,8 @@
  *
  *   node scripts/build.mjs          홈·404·robots·sitemap을 다시 만들고 구조를 검사한다
  *   node scripts/build.mjs --check  파일을 쓰지 않고, 생성 결과가 저장된 것과 다르면 실패한다
+ *   node scripts/build.mjs --deploy 배포용(GitHub Actions에서만): 위 생성 뒤, 모든 HTML에 방문 통계 스크립트를 넣는다.
+ *                                   저장소의 파일은 바꾸지 않도록 Actions의 작업 사본에서만 쓴다.
  *
  * 이 스크립트가 만드는 파일(직접 고치지 말 것): public/index.html, 404.html, robots.txt, sitemap.xml
  * 프로젝트 폴더(public/<slug>/)는 건드리지 않는다. 각 프로젝트가 scripts/sync.mjs로 자기 폴더만 바꾼다.
@@ -15,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = join(ROOT, 'public');
 const CHECK = process.argv.includes('--check');
+const DEPLOY = process.argv.includes('--deploy');
 
 /** public/ 맨 위에 있어도 되는 것: 루트 소유 파일 + projects.json의 프로젝트 폴더 */
 const ROOT_OWNED = ['CNAME', '.nojekyll', 'assets', 'index.html', '404.html', 'robots.txt', 'sitemap.xml'];
@@ -155,6 +158,26 @@ ${listed.map(p => `    <a class="card app" href="/${p.slug}/">
     process.exit(1);
   }
   console.log(`✔ 홈·404·robots·sitemap ${CHECK ? '최신 상태' : '생성'} (프로젝트 ${projects.length}개, 페이지 ${urls.length}개)`);
+  if (DEPLOY) injectAnalytics(site);
+}
+
+/**
+ * 방문 통계(Cloudflare Web Analytics, 쿠키 없음)를 모든 HTML의 </body> 앞에 넣는다.
+ * 프로젝트가 따로 넣을 필요 없이 사이트 전체에 한 번에 적용된다. 토큰이 비어 있으면 아무것도 하지 않는다.
+ */
+function injectAnalytics(site) {
+  const token = site.analytics?.cloudflareToken;
+  if (!token) { console.log('ℹ 방문 통계 토큰이 없어 스크립트를 넣지 않았어요 (projects.json site.analytics.cloudflareToken)'); return; }
+  if (!/^[a-f0-9]{32}$/i.test(token)) { console.error('❌ cloudflareToken 형식이 이상해요 (32자리 16진수)'); process.exit(1); }
+  const tag = `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${token}"}'></script>`;
+  let n = 0;
+  for (const f of walk(PUBLIC).filter(f => f.endsWith('.html'))) {
+    const html = readFileSync(f, 'utf8');
+    if (html.includes('cloudflareinsights.com') || !html.includes('</body>')) continue;
+    writeFileSync(f, html.replace('</body>', `${tag}\n</body>`));
+    n++;
+  }
+  console.log(`✔ 방문 통계 스크립트를 ${n}개 페이지에 넣었어요`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();
