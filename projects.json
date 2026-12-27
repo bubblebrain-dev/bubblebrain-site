@@ -21,6 +21,16 @@
       "tagline": { "ko": "공휴일과 연차엔 알람이 알아서 쉬어요", "en": "The alarm that skips days off" },
       "source": "offday_app (scripts/build-site.mjs → site/offday)",
       "required": ["index.html", "config.json", "privacy/index.html", "terms/index.html", "support/index.html"]
+    },
+    {
+      "slug": "astral-frontier",
+      "name": "Astral Frontier",
+      "kind": "ios-game",
+      "listed": false,
+      "icon": "/astral-frontier/assets/app-icon.png",
+      "tagline": { "ko": "침묵한 태양의 이유를 찾아 떠나는 우주 탐사 게임", "en": "A space exploration game about a silent Sun" },
+      "source": "astral-app (docs/legal/build-site.mjs)",
+      "required": ["index.html", "privacy/index.html", "terms/index.html", "support/index.html"]
     }
   ]
 }
