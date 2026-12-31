@@ -3,7 +3,7 @@
   "launchPromo": {
     "enabled": true,
     "id": "launch-2026-ext",
-    "kind": "launch",
+    "kind": "seollal",
     "startsAt": "2026-12-01T00:00:00+09:00",
     "endsAt": "2027-02-10T23:59:59+09:00",
     "noticeDays": [
